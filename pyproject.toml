@@ -1,0 +1,10 @@
+[project]
+name = "tempconv-cli"
+version = "0.1.0"
+description = "CLI temperature converter for Celsius, Fahrenheit, and Kelvin."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Noah B." }]
+
+[project.scripts]
+tempconv = "tempconv.cli:main"
