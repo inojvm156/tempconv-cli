@@ -44,6 +44,15 @@ class CliTest(unittest.TestCase):
                 ).fetchall()
         self.assertEqual(rows, [('0.00 C', '32.00 F')])
 
+    def test_history_schema_columns(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / 'history.db'
+            code, _, _ = self.run_cli('0C', '--to', 'F', '--history', str(database))
+            self.assertEqual(code, 0)
+            with sqlite3.connect(database) as connection:
+                columns = [row[1] for row in connection.execute('PRAGMA table_info(conversions)')]
+        self.assertEqual(columns, ['id', 'created_at', 'source', 'target'])
+
     def test_history_failure_returns_one(self):
         with tempfile.TemporaryDirectory() as directory:
             database = Path(directory)
